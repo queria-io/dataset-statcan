@@ -1,0 +1,28 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 統計表の注記
+  en: Table notes
+description:
+  ja: |-
+    統計表に付いている注記です。1 行が 1 つの統計表の 1 つの注記です。定義の変更や、値を比べるときの注意が書かれています。
+  en: |-
+    Notes attached to the tables, such as changes in definitions and cautions for comparison. One row is one note of one table.
+primary_key: [table_id, note_id]
+sources: [statcan]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: note_id
+    title:
+      ja: 注記の番号
+      en: Note ID
+  - name: note
+    title:
+      ja: 注記（英語）
+      en: Note

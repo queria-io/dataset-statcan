@@ -1,0 +1,79 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 系列の値
+  en: Observations
+description:
+  ja: |-
+    系列ごとの値です。1 行が 1 系列の 1 時期です。
+
+    - 値の単位は series の unit と unit_multiplier を見てください。unit_multiplier が 1000 なら、値に 1000 を掛けると元の大きさになります
+    - 値は後から改定されます。この表は最新の公表の値だけを持ちます
+    - 値の無い行も入っています。理由は status_code にあります
+    - 人口（17100005・17100148・17100152・17100155・17100057）は、その年の 7 月 1 日の値です
+  en: |-
+    Values of each series. One row is one period of one series.
+
+    - See unit and unit_multiplier in series for the unit. Multiply values by unit_multiplier to get the full amount
+    - Values are revised later. The table holds only the latest release
+    - Rows without a value are included, with the reason in status_code
+    - Population (17100005, 17100148, 17100152, 17100155 and 17100057) is as of July 1 of the year
+primary_key: [series_id, period_start]
+sources: [statcan]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: series_id
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: series の series_id と同じ
+      en: Same as series_id in series
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 時期の初日
+      en: Start of the period
+    description:
+      ja: 月は 1 日、四半期は最初の月の 1 日、年は 1 月 1 日。2025/2026 のように年をまたぐ年度は 7 月 1 日
+      en: First day of the month, quarter or year. July 1 for years that span two calendar years, such as 2025/2026
+  - name: reference_period
+    title:
+      ja: 時期の表記
+      en: Reference period
+    description:
+      ja: 配布元の書き方のまま。例は 2026、2026-07、2025/2026
+      en: As written in the source, such as 2026, 2026-07 or 2025/2026
+  - name: value
+    title:
+      ja: 値
+      en: Value
+  - name: status_code
+    title:
+      ja: 値の印
+      en: Status
+    description:
+      ja: A〜D は品質が非常に良い〜許容できる、E は注意して使う値。値が無いときは、.. が利用できない、x が秘匿、F が信頼できず非公表、0s が四捨五入すると 0
+      en: A to D mean excellent to acceptable quality, and E means use with caution. For rows without a value, .. means not available, x suppressed for confidentiality, F too unreliable to be published, and 0s rounded to zero
+    dimension: categorical
+  - name: revision_status
+    title:
+      ja: 改定の状態
+      en: Revision status
+    description:
+      ja: preliminary は速報値、revised は改定値。印の無い値は NULL
+      en: preliminary or revised. NULL for values without a mark
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: カナダ統計局の統計表のページ
+      en: The page of the table on the Statistics Canada website

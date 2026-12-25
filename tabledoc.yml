@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: statcan
+title:
+  ja: カナダ統計局の人口・雇用・物価・GDP 統計
+  en: Statistics Canada population, labour, price and GDP statistics
+description:
+  ja: |-
+    カナダ統計局（Statistics Canada）が公表する統計のうち、主要な 35 の統計表です。人口と将来推計、国際人口移動、死因、平均寿命、雇用と失業率、賃金、求人、消費者物価、家賃、GDP、所得、貧困、貿易、小売、製造業、観光、犯罪、学歴、発電量があります。全国・州のほか、人口は市町村、犯罪は都市圏の値もあります。
+
+    値はカナダ統計局が公表した数値のままで、Queria が統計表ごとに違うファイルの形を 1 つにそろえています。
+
+    Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+  en: |-
+    35 key tables published by Statistics Canada, covering population and projections, international migration, causes of death, life expectancy, employment and unemployment, wages, job vacancies, consumer prices, rents, GDP, income, poverty, trade, retail, manufacturing, tourism, crime, education and electricity. Most tables cover Canada and the provinces. Population goes down to census subdivisions, and crime to census metropolitan areas.
+
+    Values are as published by Statistics Canada. Queria brings the different file layouts of the tables into one shape.
+
+    Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+topics:
+  - カナダ
+  - Canada
+  - 人口
+  - 雇用
+  - 失業率
+  - 賃金
+  - 消費者物価指数
+  - 家賃
+  - GDP
+  - 所得
+  - 貿易
+  - 犯罪
+synonyms:
+  - Statistics Canada
+  - StatCan
+  - カナダ統計局
+  - CANSIM
+language: ja
+spatial_coverage: [CA]
+
+licenses:
+  - id: statcan-open-licence
+    title: Statistics Canada Open Licence
+    url: https://www.statcan.gc.ca/en/terms-conditions/open-licence
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: statcan
+    title: "Statistics Canada: data tables"
+    url: https://www150.statcan.gc.ca/n1/en/type/data
+
+contributors:
+  - id: statcan
+    title: Statistics Canada
+    url: https://www.statcan.gc.ca/en/start
+    roles: [rightsHolder]
+
+update_frequency: weekly
+schemas:
+  - name: time_series
+    title:
+      ja: 時系列
+      en: Time series

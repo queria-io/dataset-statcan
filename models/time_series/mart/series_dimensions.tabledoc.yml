@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 系列の分類
+  en: Dimensions of series
+description:
+  ja: |-
+    系列ごとの地域・性別・年齢・産業・品目などの分類です。1 行が 1 系列の 1 つの分類です。分類の種類は統計表ごとに違います。
+  en: |-
+    Geography, gender, age, industry, product and other dimensions of each series. One row is one dimension of one series. Dimensions differ by table.
+primary_key: [series_id, dimension]
+sources: [statcan]
+columns:
+  - name: table_id
+    title:
+      ja: 統計表 ID
+      en: Table ID
+    description:
+      ja: tables の table_id と同じ
+      en: Same as table_id in tables
+    dimension: categorical
+  - name: series_id
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: series の series_id と同じ
+      en: Same as series_id in series
+    dimension: categorical
+  - name: dimension
+    title:
+      ja: 分類の種類（英語）
+      en: Dimension
+    description:
+      ja: Geography は地域。ほかは統計表の列の名前で、Gender や Age group など
+      en: Geography, or the column name in the source table, such as Gender or Age group
+    dimension: categorical
+  - name: position
+    title:
+      ja: 分類の順番
+      en: Position
+  - name: member_id
+    title:
+      ja: 項目 ID
+      en: Member ID
+    description:
+      ja: 同じ ID でも、統計表や分類が違えば別の項目を指す
+      en: The same ID stands for different members in other tables or dimensions
+  - name: parent_member_id
+    title:
+      ja: 上の項目の ID
+      en: Parent member ID
+    description:
+      ja: 同じ統計表の同じ分類の member_id。最も上の項目は NULL
+      en: member_id of the parent in the same dimension of the same table. NULL for top members
+  - name: code
+    title:
+      ja: 分類コード
+      en: Classification code
+    description:
+      ja: 地域は標準地理分類、産業は北米産業分類（NAICS）のコードなど。コードの無い項目は NULL
+      en: Such as Standard Geographical Classification codes for areas and NAICS codes for industries. NULL for members without a code
+  - name: name
+    title:
+      ja: 項目名（英語）
+      en: Member name
+    dimension: categorical

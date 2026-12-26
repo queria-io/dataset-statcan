@@ -26,7 +26,7 @@
 ## 出典と利用条件
 
 - 出典: Statistics Canada。各行の `source_url` が統計表のページです
-- ライセンス: [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence)。利用するときは次の文を示してください: Adapted from Statistics Canada, 統計表の題名, 公表日. This does not constitute an endorsement by Statistics Canada of this product.
+- ライセンス: [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence)。利用するときは次の文を示してください: Adapted from Statistics Canada, 統計表の題名, 基準日（reference date）. This does not constitute an endorsement by Statistics Canada of this product.
 - 統計表ごとに違うファイルの形を 1 つにそろえています。値は変えていません
 
 ## 使い方

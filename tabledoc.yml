@@ -17,18 +17,31 @@ description:
 
     Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
 topics:
-  - カナダ
-  - Canada
-  - 人口
-  - 雇用
-  - 失業率
-  - 賃金
-  - 消費者物価指数
-  - 家賃
-  - GDP
-  - 所得
-  - 貿易
-  - 犯罪
+  ja:
+    - カナダ
+    - Canada
+    - 人口
+    - 雇用
+    - 失業率
+    - 賃金
+    - 消費者物価指数
+    - 家賃
+    - GDP
+    - 所得
+    - 貿易
+    - 犯罪
+  en:
+    - Canada
+    - population
+    - employment
+    - unemployment rate
+    - wages
+    - consumer price index
+    - rent
+    - GDP
+    - income
+    - trade
+    - crime
 synonyms:
   - Statistics Canada
   - StatCan

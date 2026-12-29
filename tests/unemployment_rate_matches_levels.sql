@@ -2,7 +2,7 @@
 with labour as (
     select o.period_start, s.title, o.value
     from {{ ref('observations') }} o
-    join {{ ref('series') }} s using (series_id)
+    join {{ ref('series') }} s using (table_id, series_id)
     where s.table_id = '14100287' and s.area_name = 'Canada'
         and s.title like '%, Total - Gender, 15 years and over, Estimate, Seasonally adjusted'
 )

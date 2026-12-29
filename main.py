@@ -1,33 +1,46 @@
-"""カナダ統計局（Statistics Canada）のデータパイプライン。
-
-1. statcan: 統計表ごとの CSV を取得し、形をそろえて data/ に書く
-2. dbt: dbt ビルド
-"""
+"""WDS の全表一覧を基準に、更新された統計表を表ごとに入れ替える。"""
 
 import logging
+import os
+import subprocess
 from pathlib import Path
-
-from dbt.cli.main import dbtRunner
 
 from pipelines import statcan
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
+BATCH_SIZE = 200
 
 
-def dbt_build():
-    dbt = dbtRunner()
-    for command in (["deps"], ["build"], ["docs", "generate"]):
-        if not dbt.invoke(command).success:
-            raise SystemExit(f"dbt {' '.join(command)} failed")
-
-
-def fetch():
-    statcan.fetch_all(Path("data"))
+def build(cubes: dict[str, dict], *, apply: bool = False) -> None:
+    # ローカルは同じ DB に続けて書く。テスト失敗や中断があれば同じ入力を再実行する。
+    marker = Path("target/statcan-pending")
+    profile = [] if apply else ["--profiles-dir", "ci"]
+    if not apply and marker.exists():
+        subprocess.run(["dbt", "build", *profile], check=True)
+        marker.unlink()
+    todo = statcan.pending(cubes, statcan.versions())
+    logging.info("WDS: %d tables, %d new or changed", len(cubes), len(todo))
+    while todo:
+        done = statcan.fetch_batch(Path("data"), cubes, todo[:BATCH_SIZE])
+        if not apply:
+            marker.write_text("\n".join(done))
+        subprocess.run(["dbt", "build", *profile], check=True)
+        if not apply:
+            marker.unlink()
+        del todo[:len(done)]
+        logging.info("WDS: %d remaining", len(todo))
+        if apply:
+            # 共通の Apply がテスト済みのカタログを保存する。次の回はそこから続ける。
+            break
 
 
 def main():
-    fetch()
-    dbt_build()
+    apply = bool(os.getenv("FDL_WORKING"))
+    if apply:
+        subprocess.run(["dbt", "deps"], check=True)
+    build(statcan.catalog(), apply=apply)
+    if apply:
+        subprocess.run(["dbt", "docs", "generate"], check=True)
 
 
 if __name__ == "__main__":

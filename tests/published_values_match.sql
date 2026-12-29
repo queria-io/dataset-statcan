@@ -12,7 +12,7 @@ WITH published (label, source_url, expected, actual) AS (
         'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401',
         161.2,
         (SELECT value FROM {{ ref('observations') }}
-            WHERE series_id = 'v41690973' AND reference_period = '2024-12')
+            WHERE table_id = '18100004' AND series_id = 'v41690973' AND reference_period = '2024-12')
     )
 )
 

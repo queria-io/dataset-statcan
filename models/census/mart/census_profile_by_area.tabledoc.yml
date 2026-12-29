@@ -1,0 +1,209 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: カナダの地域別人口・世帯・住宅・所得と境界
+  en: Population, households, housing, income and boundaries by area
+description:
+  ja: |-
+    2021 年 5 月 11 日の国勢調査で公表された人口と世帯、住宅、2020 年の所得です。1 行が小地域、調査区、市町村のいずれか 1 地域です。
+
+    集計するときは地域区分を 1 つ選んでください。年齢別の人数は無作為に丸めてあり、合計が人口と一致しないことがあります。秘匿や調査未完了の値は null です。地理情報の基準日は 2021 年 1 月 1 日です。
+  en: |-
+    Population, households, dwellings and 2020 income from the May 11, 2021 Census. Each row describes one area at one of three levels. Select one level before aggregation. Random rounding means age groups may not sum to the population. Suppressed and unenumerated values are null. Geography is as of January 1, 2021.
+primary_key: [year, area_level, area_code]
+sources: [census-profile, census-geography, census-boundaries, census-digital]
+columns:
+- name: year
+  title:
+    ja: 国勢調査年
+    en: Census year
+  description:
+    ja: 西暦年。2021 年の調査日は 5 月 11 日です
+    en: Calendar year. Census Day was May 11, 2021
+- name: dguid
+  title:
+    ja: 地域識別子
+    en: Dissemination Geography Unique Identifier
+  description:
+    ja: 年と地域区分を含む統計局の文字列コード
+    en: Statistics Canada identifier including year and geography
+- name: area_level
+  title:
+    ja: 地域区分
+    en: Geographic level
+  description:
+    ja: Dissemination area（小地域）、Census tract（調査区）、Census subdivision（市町村相当）のいずれか
+    en: Dissemination area, census tract or census subdivision
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 小地域は 8 桁、調査区は小数点を含む 10 文字、市町村は 7 桁です
+    en: Eight digits for DA, ten characters including a decimal point for CT, seven digits for CSD
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 原表の地名。小地域と調査区は番号です
+    en: Published name, a number for DAs and CTs
+- name: quality_flag
+  title:
+    ja: 品質コード
+    en: Data quality flag
+  description:
+    ja: 左から調査未完了、全数の品質と所得秘匿、標本の品質と所得秘匿の 5 桁。先頭 1 は調査未完了、2 はその地域を含みます
+    en: Five positions for incomplete enumeration, short-form quality and income suppression, long-form quality and income suppression.
+      First digit 1 means incomplete, 2 includes incomplete areas
+- name: population
+  title:
+    ja: 総人口
+    en: Population
+  description:
+    ja: 全数の人口（人）
+    en: Residents, 100% count
+- name: private_dwellings
+  title:
+    ja: 民間住宅総数
+    en: Total private dwellings
+  description:
+    ja: 空き家などを含む全数の住宅数（戸）。集団居住施設を除きます
+    en: All private dwellings including vacant units, 100% count
+- name: households
+  title:
+    ja: 一般世帯数
+    en: Private households
+  description:
+    ja: ふだん住む人がいる住宅の全数（戸）。1 戸が 1 世帯です
+    en: Private dwellings occupied by usual residents, one per household, 100% count
+- name: population_under_15
+  title:
+    ja: 15 歳未満の人口
+    en: Population under 15
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: population_15_64
+  title:
+    ja: 15〜64 歳の人口
+    en: Population aged 15 to 64
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: population_65_over
+  title:
+    ja: 65 歳以上の人口
+    en: Population aged 65 and over
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: population_75_79
+  title:
+    ja: 75〜79 歳の人口
+    en: Population aged 75 to 79
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: population_80_84
+  title:
+    ja: 80〜84 歳の人口
+    en: Population aged 80 to 84
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: population_85_over
+  title:
+    ja: 85 歳以上の人口
+    en: Population aged 85 and over
+  description:
+    ja: 全数の年齢別人口（人）。無作為に丸めた公表値です
+    en: Residents, randomly rounded 100% count
+- name: median_household_income_cad
+  title:
+    ja: 世帯総所得の中央値
+    en: Median total household income
+  description:
+    ja: 全数の一般世帯の 2020 年の税引き前所得（カナダドル）
+    en: 2020 before-tax income of private households in Canadian dollars, 100% data
+- name: owner_households
+  title:
+    ja: 持ち家世帯数
+    en: Owner households
+  description:
+    ja: 25% 標本調査による持ち家の一般世帯数（世帯）
+    en: Owner households, 25% sample
+- name: renter_households
+  title:
+    ja: 借家世帯数
+    en: Renter households
+  description:
+    ja: 25% 標本調査による借家の一般世帯数（世帯）
+    en: Renter households, 25% sample
+- name: value_symbols
+  title:
+    ja: 項目別の記号
+    en: Value symbols
+  description:
+    ja: 列名をキーとする JSON 文字列。x は秘匿、.. は欠測、... は対象外、F は信頼性不足、null は記号なしです
+    en: JSON keyed by column name. x suppressed, .. unavailable, ... not applicable, F unreliable, null no symbol
+- name: province_name_en
+  title:
+    ja: 英語の州・準州名
+    en: Province or territory in English
+  description:
+    ja: 州・準州の英語名
+    en: English name of the province or territory
+- name: province_name_fr
+  title:
+    ja: フランス語の州・準州名
+    en: Province or territory in French
+  description:
+    ja: 州・準州のフランス語名
+    en: French name of the province or territory
+- name: census_subdivision_code
+  title:
+    ja: 市町村コード
+    en: Census subdivision code
+  description:
+    ja: 小地域と市町村の 7 桁のコード。調査区では空欄です
+    en: Seven digits for DAs and CSDs. Null for CTs
+- name: census_subdivision_name
+  title:
+    ja: 市町村名
+    en: Census subdivision name
+  description:
+    ja: 英語やフランス語などの正式地名。調査区では空欄です
+    en: Official local name. Null for CTs
+- name: census_tract_code
+  title:
+    ja: 調査区コード
+    en: Census tract code
+  description:
+    ja: 調査区内の小地域と調査区のコードです
+    en: CT identifier for tracts and their DAs
+- name: is_incompletely_enumerated
+  title:
+    ja: 調査未完了地域の有無
+    en: Includes incomplete enumeration
+  description:
+    ja: 調査が完了しなかった居留地などの街区を含む場合は真です
+    en: True if any block was incompletely enumerated
+- name: land_area_km2
+  title:
+    ja: 陸地面積
+    en: Land area
+  description:
+    ja: 境界ファイルの公表面積（km²）。水域を除きます
+    en: Published land area in square kilometers from the boundary file
+- name: boundary_type
+  title: {ja: 境界の種類, en: Boundary type}
+  description:
+    ja: cartographic は水面を除く地図用の境界です。地図用の境界がない 4 地域は水面を含む digital です
+    en: Cartographic excludes coastal waters. Digital includes water for the four areas missing from the cartographic file
+- name: geometry
+  title:
+    ja: 境界
+    en: Boundary
+  description:
+    ja: 地域の境界（経度・緯度、度、WGS 84）。一部の形は簡略化しています
+    en: Boundary in WGS 84 degrees, longitude then latitude. Some polygons are simplified

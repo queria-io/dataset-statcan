@@ -9,7 +9,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import statcan
+from pipelines import census, statcan
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -22,6 +22,7 @@ def dbt_build():
 
 
 def fetch():
+    census.fetch_all(Path("data/census"))
     statcan.fetch_all(Path("data"))
 
 

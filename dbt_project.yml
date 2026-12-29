@@ -18,6 +18,11 @@ models:
   statcan:
     +database: statcan
     +materialized: table
+    census:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     time_series:
       raw:
         +materialized: ephemeral

@@ -7,3 +7,5 @@ statcan:
       path: target/statcan.duckdb
       schema: main
       threads: 1
+      extensions:
+        - spatial

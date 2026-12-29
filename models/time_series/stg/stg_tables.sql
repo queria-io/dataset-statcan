@@ -7,9 +7,10 @@ select
     case frequency
         when 'Monthly' then 'monthly'
         when 'Quarterly' then 'quarterly'
-        when 'Occasional Daily' then 'quarterly'
+        when 'Occasional Daily' then case when table_id in ('17100009','17100121') then 'quarterly' else 'occasional_daily' end
         when 'Annual' then 'annual'
-        when 'Occasional' then 'annual'
+        when 'Occasional' then case when table_id = '37100130' then 'annual' else 'occasional' end
+        else lower(replace(replace(frequency, ' ', '_'), '-', '_'))
     end as frequency,
     start_date::date as start_date,
     end_date::date as end_date,

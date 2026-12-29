@@ -3,9 +3,9 @@ name: Apply
 on:
   push:
     branches: [main]
-  # 毎週木曜 4 時 47 分 (JST)。GitHub の定期実行は混む毎時 0 分に遅れやすいので、半端な分にする
+  # 毎日 4 時 47 分 (JST)。GitHub の定期実行は混む毎時 0 分に遅れやすいので、半端な分にする
   schedule:
-    - cron: "47 19 * * 3"
+    - cron: "47 19 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +21,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: statcan
-      timeout_minutes: 60
+      timeout_minutes: 180
+      free_disk: true
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

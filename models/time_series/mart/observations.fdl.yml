@@ -42,8 +42,8 @@ columns:
       ja: 時期の初日
       en: Start of the period
     description:
-      ja: 月は 1 日、四半期は最初の月の 1 日、年は 1 月 1 日。2025/2026 のように年をまたぐ年度は 7 月 1 日
-      en: First day of the month, quarter or year. July 1 for years that span two calendar years, such as 2025/2026
+      ja: 月は 1 日、四半期は最初の月の 1 日、年は 1 月 1 日。2025/2026 のように年をまたぐ年度は 7 月 1 日。1993/1998 のような複数年は開始年の 1 月 1 日
+      en: First day of the month, quarter or year. July 1 for years that span two calendar years, such as 2025/2026. January 1 of the first year for multi-year ranges such as 1993/1998
   - name: reference_period
     title:
       ja: 時期の表記

@@ -32,8 +32,8 @@ columns:
       ja: 周期
       en: Frequency
     description:
-      ja: monthly は月、quarterly は四半期、annual は年
-      en: One of monthly, quarterly and annual
+      ja: daily は日、weekly は週、monthly は月、quarterly は四半期、annual は年、every_5_years は 5 年ごと、occasional は不定期など
+      en: Examples include daily, weekly, monthly, quarterly, annual, every_5_years and occasional
     dimension: categorical
   - name: start_date
     title:

@@ -23,3 +23,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+      mart:
+        +materialized: incremental
+        +incremental_strategy: statcan
+        +full_refresh: false
+        +on_schema_change: fail

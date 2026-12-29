@@ -13,7 +13,7 @@
 
 ## 2021 年国勢調査
 
-小地域（dissemination area）、調査区（census tract）、市町村相当（census subdivision）の各 1 地域を取得します。
+トロントの小地域（dissemination area）、調査区（census tract）、市町村相当（census subdivision）の各 1 地域を取得します。
 
 ```sql
 SELECT area_level, area_code, area_name, province_name_en, province_name_fr,
@@ -21,7 +21,7 @@ SELECT area_level, area_code, area_name, province_name_en, province_name_fr,
        households, private_dwellings, owner_households, renter_households,
        median_household_income_cad, quality_flag, value_symbols, land_area_km2, geometry
 FROM statcan.census.profile_by_area
-WHERE year = 2021 AND area_code IN ('35200002', '9320001.00', '3520005')
+WHERE year = 2021 AND area_code IN ('35200002', '5350378.28', '3520005')
 ORDER BY area_level;
 ```
 

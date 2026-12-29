@@ -26,13 +26,6 @@ columns:
   description:
     ja: 年と地域区分を含む統計局の文字列コード
     en: Statistics Canada identifier including year and geography
-- name: area_level
-  title:
-    ja: 地域区分
-    en: Geographic level
-  description:
-    ja: Dissemination area（小地域）、Census tract（調査区）、Census subdivision（市町村相当）のいずれか
-    en: Dissemination area, census tract or census subdivision
 - name: area_code
   title:
     ja: 地域コード
@@ -40,6 +33,13 @@ columns:
   description:
     ja: 小地域は 8 桁、調査区は小数点を含む 10 文字、市町村は 7 桁です
     en: Eight digits for DA, ten characters including a decimal point for CT, seven digits for CSD
+- name: area_level
+  title:
+    ja: 地域区分
+    en: Geographic level
+  description:
+    ja: Dissemination area（小地域）、Census tract（調査区）、Census subdivision（市町村相当）のいずれか
+    en: Dissemination area, census tract or census subdivision
 - name: area_name
   title:
     ja: 地域名

@@ -8,6 +8,7 @@ statcan:
       schema: main
       threads: 1
       extensions:
+        - spatial
         - httpfs
         - ducklake
       # ビルドが公開ストレージを読むときの名乗り。shared/scripts/build-fdl.sh が

@@ -26,7 +26,7 @@ ORDER BY area_level;
 ```
 
 - 集計するときは `area_level` を 1 つ選びます。調査区は主に都市圏にあり、全国を覆いません。
-- 一般世帯数は、ふだん住む人がいる住宅数です。人口・住宅数・所得は全数、持ち家・借家の世帯数は 25% 標本です。年齢別人口は無作為に丸められているため合計が総人口と異なることがあります。
+- 一般世帯数は、ふだん住む人がいる住宅数です。人口・住宅数・所得は全数、持ち家・借家の世帯数は 25% 標本です。年齢別人口は無作為に丸められます。年齢 3 区分の合計と総人口の差が 15 人を超える小地域が 6 件あり、すべて一般世帯数が 0 です。たとえば 47150258 は総人口 707 人、各年齢区分は原表でいずれも 0 人です。比率を計算するときは年齢別人口の合計を確認してください。
 - 数値の 0 は公表された 0 です。秘匿や欠測は NULL です。`value_symbols` の各列名に付く記号（x は秘匿）、`quality_flag`、`is_incompletely_enumerated` を確認してください。
 - 境界は原則として水面を除く地図用の形です。一部の形は簡略化しています。密度には公表された陸地面積を使えます。地図用の境界がない陸地面積 0 の 4 小地域だけ、水面を含む境界（`boundary_type` が `digital`）を使います。
 - 出典は [Census Profile](https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X)、[Geographic Attribute File](https://www150.statcan.gc.ca/n1/pub/92-151-g/92-151-g2021001-eng.htm)、[Cartographic Boundary Files](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer) と [Digital Boundary Files](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer) です。[Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence) と境界の [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada) に従ってください。個人・事業者・団体を特定する目的でほかのデータと結合できません。

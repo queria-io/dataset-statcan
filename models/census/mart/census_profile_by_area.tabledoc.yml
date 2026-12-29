@@ -6,9 +6,9 @@ description:
   ja: |-
     2021 年 5 月 11 日の国勢調査で公表された人口と世帯、住宅、2020 年の所得です。1 行が小地域、調査区、市町村のいずれか 1 地域です。
 
-    集計するときは地域区分を 1 つ選んでください。年齢別の人数は無作為に丸めてあり、合計が人口と一致しないことがあります。秘匿や調査未完了の値は null です。地理情報の基準日は 2021 年 1 月 1 日です。
+    集計するときは地域区分を 1 つ選んでください。年齢別の人数は無作為に丸められます。原表で一般世帯数が 0 の一部の地域では、人口があっても年齢別人口がすべて 0 です。秘匿や調査未完了の値は null です。地理情報の基準日は 2021 年 1 月 1 日です。
   en: |-
-    Population, households, dwellings and 2020 income from the May 11, 2021 Census. Each row describes one area at one of three levels. Select one level before aggregation. Random rounding means age groups may not sum to the population. Suppressed and unenumerated values are null. Geography is as of January 1, 2021.
+    Population, households, dwellings and 2020 income from the May 11, 2021 Census. Each row describes one area at one of three levels. Select one level before aggregation. Age counts are randomly rounded. Some areas without private households have a positive population but zero counts in every age group in the source. Suppressed and unenumerated values are null. Geography is as of January 1, 2021.
 primary_key: [year, area_level, area_code]
 sources: [census-profile, census-geography, census-boundaries, census-digital]
 columns:
@@ -64,7 +64,7 @@ columns:
     en: Residents, 100% count
 - name: private_dwellings
   title:
-    ja: 民間住宅総数
+    ja: 一般住宅総数
     en: Total private dwellings
   description:
     ja: 空き家などを含む全数の住宅数（戸）。集団居住施設を除きます

@@ -80,6 +80,11 @@
       "id": "nrn",
       "title": "National Road Network",
       "url": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f"
+    },
+    {
+      "id": "nar",
+      "title": "National Address Register",
+      "url": "https://www150.statcan.gc.ca/n1/pub/46-26-0002/462600022022001-eng.htm"
     }
   ],
   "contributors": [

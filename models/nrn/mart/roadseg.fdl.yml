@@ -1,0 +1,97 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: nrn.roadseg
+title:
+  ja: 全国道路網の道路区間
+  en: National Road Network
+description:
+  ja: 道路区間ごとの左右の番地範囲。0は番地として使いません。 Contains information licensed under the Open Government
+    Licence – Canada.
+  en: One segment with side-specific bounds. Zero is not a usable house number. Contains
+    information licensed under the Open Government Licence – Canada.
+sources:
+- nrn
+columns:
+- name: region
+  title:
+    ja: 配布ファイルの州・準州
+    en: Distribution province or territory
+- name: archive_sha256
+  title:
+    ja: 配布ZIPのSHA-256
+    en: Source ZIP SHA-256
+- name: edition
+  title:
+    ja: 原典レイヤー名
+    en: Edition
+- name: fid
+  title:
+    ja: 地物ID
+    en: Fid
+- name: nid
+  title:
+    ja: 全国ID
+    en: National identifier
+- name: provider
+  title:
+    ja: 提供機関
+    en: Provider
+- name: acqtech
+  title:
+    ja: 取得方法
+    en: Acquisition technique
+- name: accuracy
+  title:
+    ja: 精度
+    en: Accuracy
+- name: credate
+  title:
+    ja: 作成日
+    en: Creation date
+- name: revdate
+  title:
+    ja: 改訂日
+    en: Revision date
+- name: wkb
+  title:
+    ja: 道路形状
+    en: Line WKB, NAD83(CSRS), EPSG 4617
+- name: l_stname_c
+  title:
+    ja: 左側の通り名
+    en: Left street
+- name: l_placenam
+  title:
+    ja: 左側の地名
+    en: Left place
+- name: l_hnumf
+  title:
+    ja: 左側の開始番地
+    en: Left first number
+- name: l_hnuml
+  title:
+    ja: 左側の終了番地
+    en: Left last number
+- name: l_adddirfg
+  title:
+    ja: 左側の番地方向
+    en: Left address direction
+- name: r_stname_c
+  title:
+    ja: 右側の通り名
+    en: Right street
+- name: r_placenam
+  title:
+    ja: 右側の地名
+    en: Right place
+- name: r_hnumf
+  title:
+    ja: 右側の開始番地
+    en: Right first number
+- name: r_hnuml
+  title:
+    ja: 右側の終了番地
+    en: Right last number
+- name: r_adddirfg
+  title:
+    ja: 右側の番地方向
+    en: Right address direction

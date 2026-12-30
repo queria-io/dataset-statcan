@@ -6,6 +6,7 @@ These opt-in models share one download with the geocoder. Existing WDS builds le
 export STATCAN_GEO="$PWD/data/geo"
 python pipelines/geo.py "$STATCAN_GEO"
 dbt build --profiles-dir ci --vars '{"geo":true}' --select oda nrn geo_quality
+python ci/check_geo.py
 ```
 
 The pipeline retains source ZIPs, partitioned Parquet and checksums. Rerunning verifies each finished partition. For a refresh, compare ZIP hashes in a new directory with pipelines/geo.sha256. Review catalogue terms, coordinate systems, provider notices and schemas before accepting a changed digest. Do not retry access refusals. The current edition is pinned, so a replacement at the same URL requires the original archive for exact reproduction.

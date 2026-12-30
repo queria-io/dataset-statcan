@@ -1,3 +1,4 @@
+{{ config(materialized='incremental', unique_key='table_id') }}
 {# 系列の分類。member_ids の n 番目が、n 番目の分類の項目 ID #}
 
 with positions as (

@@ -55,6 +55,14 @@
       "commercial_use": true,
       "share_alike": false,
       "attribution_required": true
+    },
+    {
+      "id": "ogl-canada",
+      "title": "Open Government Licence – Canada",
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": true
     }
   ],
   "sources": [
@@ -62,6 +70,16 @@
       "id": "statcan",
       "title": "Statistics Canada: data tables",
       "url": "https://www150.statcan.gc.ca/n1/en/type/data"
+    },
+    {
+      "id": "oda",
+      "title": "Open Database of Addresses",
+      "url": "https://www.statcan.gc.ca/en/lode/databases/oda"
+    },
+    {
+      "id": "nrn",
+      "title": "National Road Network",
+      "url": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f"
     }
   ],
   "contributors": [

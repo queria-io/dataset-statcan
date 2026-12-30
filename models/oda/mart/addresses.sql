@@ -1,0 +1,21 @@
+{{ config(enabled=var('geo', false)) }}
+select region,
+       archive_sha256,
+       latitude,
+       longitude,
+       id,
+       source_id,
+       group_id,
+       street_no,
+       street,
+       str_name,
+       str_type,
+       str_dir,
+       unit,
+       city,
+       postal_code,
+       csduid,
+       csdname,
+       pruid,
+       provider
+from read_parquet('{{ env_var("STATCAN_GEO", "data/geo") }}/oda/*.parquet')

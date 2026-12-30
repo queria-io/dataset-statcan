@@ -1,0 +1,23 @@
+{{ config(enabled=var('geo', false)) }}
+select region,
+       archive_sha256,
+       edition,
+       fid,
+       nid,
+       provider,
+       acqtech,
+       accuracy,
+       credate,
+       revdate,
+       wkb,
+       l_stname_c,
+       l_placenam,
+       l_hnumf,
+       l_hnuml,
+       l_adddirfg,
+       r_stname_c,
+       r_placenam,
+       r_hnumf,
+       r_hnuml,
+       r_adddirfg
+from read_parquet('{{ env_var("STATCAN_GEO", "data/geo") }}/nrn/*.parquet')

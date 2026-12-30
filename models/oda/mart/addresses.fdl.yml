@@ -1,0 +1,89 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: oda.addresses
+title:
+  ja: 住所点
+  en: Open Database of Addresses
+description:
+  ja: 2021年の住所点。WGS84。配布元の Data_Sources.csv の出典表示を併用してください。 Contains information licensed
+    under the Open Government Licence – Canada.
+  en: One WGS84 point per ODA v1 record. Retain the supplied Data_Sources.csv notices.
+    Contains information licensed under the Open Government Licence – Canada.
+sources:
+- oda
+columns:
+- name: region
+  title:
+    ja: 配布ファイルの州・準州
+    en: Distribution province or territory
+- name: archive_sha256
+  title:
+    ja: 配布ZIPのSHA-256
+    en: Source ZIP SHA-256
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: id
+  title:
+    ja: 住所点ID
+    en: Id
+- name: source_id
+  title:
+    ja: 原典ID
+    en: Source id
+- name: group_id
+  title:
+    ja: グループID
+    en: Group id
+- name: street_no
+  title:
+    ja: 番地
+    en: Civic number
+- name: street
+  title:
+    ja: 通り表記
+    en: Street
+- name: str_name
+  title:
+    ja: 通り名
+    en: Street name
+- name: str_type
+  title:
+    ja: 通りの種別
+    en: Street type
+- name: str_dir
+  title:
+    ja: 方角
+    en: Street direction
+- name: unit
+  title:
+    ja: 部屋番号
+    en: Unit
+- name: city
+  title:
+    ja: 原典の市区町村
+    en: City
+- name: postal_code
+  title:
+    ja: 郵便番号
+    en: Postal code
+- name: csduid
+  title:
+    ja: 2016年国勢調査区分コード
+    en: 2016 census subdivision identifier
+- name: csdname
+  title:
+    ja: 2016年国勢調査区分名
+    en: 2016 census subdivision name
+- name: pruid
+  title:
+    ja: 州・準州番号
+    en: Province or territory identifier
+- name: provider
+  title:
+    ja: 原提供者
+    en: Provider

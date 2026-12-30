@@ -1,0 +1,100 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: nar.address
+title:
+  ja: 全国住所台帳の住所
+  en: National Address Register addresses
+description:
+  ja: 部屋番号を含む住所ごとに1行です。建物代表点が進入路にある場合があります。個人や事業者、団体を特定する目的の結合は禁止です。 Adapted from
+    Statistics Canada, National Address Register, December 2026. This does not constitute
+    an endorsement by Statistics Canada of this product.
+  en: One row per address including units. A building reference may be on a driveway.
+    Do not link records to identify a person, business or organization. Adapted from
+    Statistics Canada, National Address Register, December 2026. This does not constitute
+    an endorsement by Statistics Canada of this product.
+sources:
+- nar
+columns:
+- name: region
+  title:
+    ja: 州・準州略号
+    en: Province or territory abbreviation
+- name: archive_sha256
+  title:
+    ja: 配布ZIPのSHA-256
+    en: Source ZIP SHA-256
+- name: loc_guid
+  title:
+    ja: 所在地ID
+    en: Location identifier shared by units
+- name: addr_guid
+  title:
+    ja: 住所ID
+    en: Address identifier
+- name: apt_no_label
+  title:
+    ja: 部屋番号
+    en: Apartment or suite number
+- name: civic_no
+  title:
+    ja: 番地
+    en: Civic number
+- name: civic_no_suffix
+  title:
+    ja: 番地の接尾辞
+    en: Civic number suffix
+- name: official_street_name
+  title:
+    ja: 正式な街路名
+    en: Official street name
+- name: official_street_type
+  title:
+    ja: 正式な街路種別
+    en: Official street type
+- name: official_street_dir
+  title:
+    ja: 正式な街路の方角
+    en: Official street direction
+- name: prov_code
+  title:
+    ja: 州・準州番号
+    en: Province or territory code
+- name: csd_code
+  title:
+    ja: 2026年国勢調査の基礎自治体コード
+    en: 2026 census subdivision code
+- name: csd_eng_name
+  title:
+    ja: 基礎自治体名（英語）
+    en: Census subdivision name in English
+- name: csd_fre_name
+  title:
+    ja: 基礎自治体名（フランス語）
+    en: Census subdivision name in French
+- name: mail_mun_name
+  title:
+    ja: 郵便宛先の自治体名
+    en: Mailing municipality
+- name: mail_postal_code
+  title:
+    ja: 郵便番号
+    en: Mailing postal code
+- name: bg_latitude
+  title:
+    ja: 建物代表点の緯度（度）
+    en: Building reference latitude (WGS84)
+- name: bg_longitude
+  title:
+    ja: 建物代表点の経度（度）
+    en: Building reference longitude (WGS84)
+- name: bf_reppoint_latitude
+  title:
+    ja: 街区辺の代表点の緯度（度）
+    en: Blockface centroid latitude (WGS84)
+- name: bf_reppoint_longitude
+  title:
+    ja: 街区辺の代表点の経度（度）
+    en: Blockface centroid longitude (WGS84)
+- name: bu_use
+  title:
+    ja: 建物用途コード
+    en: Building use code

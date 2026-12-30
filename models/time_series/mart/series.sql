@@ -1,3 +1,4 @@
+{{ config(materialized='incremental', unique_key='table_id') }}
 {# 題名は、地域のほかの分類の項目名を並べたもの。分類が地域だけの表では、表の題名にする #}
 
 with titles as (
